@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEFAZ-SP | Estado de São Paulo — Nacional Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-art"><div class="art-logo"><img src="logo-estado.png" alt="Símbolo institucional"></div><div class="art-copy"><span>ESTADO DE SÃO PAULO</span><h1>Secretaria da<br>Fazenda</h1><p>Portal institucional · Nacional Player</p></div><div class="art-foot">GESTÃO PÚBLICA · TRANSPARÊNCIA · RESPONSABILIDADE</div></div>
+  <div class="login-panel">
+    <div class="login-brand"><img src="logo-estado.png" alt=""><span><b>SEFAZ-SP</b><small>ESTADO DE SÃO PAULO</small></span></div>
+    <p class="kicker">ACESSO AO PORTAL</p><h2>Identifique-se</h2><p class="muted">Entre com seus dados para acessar os módulos disponíveis ao seu perfil.</p>
+    <form id="loginForm">
+      <label>Nome de usuário</label><input id="loginName" placeholder="nome_sobrenome" autocomplete="username" required>
+      <label>CPF</label><input id="loginCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required>
+      <label>Senha</label><input id="loginPassword" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+      <button class="primary full" type="submit">Entrar no portal <span>→</span></button>
+    </form>
+    <div class="login-actions"><button class="link-btn" id="showRegister">Solicitar cadastro</button><button class="link-btn" id="showRequest">Solicitar cargo</button></div>
+    <div class="demo-note"><b>Ambiente de demonstração</b><br>Não informe CPF ou senha reais. Este protótipo salva dados apenas neste navegador e não oferece autenticação segura.</div>
+    <button class="demo-button" id="demoAdmin">Entrar como administrador (demonstração)</button>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><img src="logo-estado.png"><div><b>SEFAZ-SP</b><small>ESTADO DE SÃO PAULO</small></div></div>
+    <div class="profile"><div class="avatar" id="avatar">AD</div><div><b id="profileName">Administrador</b><small id="profileRole">Secretário de Estado</small></div></div>
+    <nav id="sideNav">
+      <span class="nav-caption">PAINEL</span>
+      <button class="nav-item active" data-page="inicio"><span>⌂</span> Visão geral</button>
+      <span class="nav-caption">INSTITUCIONAL</span>
+      <button class="nav-item" data-page="empresa"><span>▣</span> Cadastrar empresa</button>
+      <button class="nav-item" data-page="cegpip"><span>▦</span> Comissão — CEGPIP</button>
+      <button class="nav-item" data-page="diario"><span>▤</span> Diários oficiais</button>
+      <button class="nav-item" data-page="portarias"><span>▧</span> Portarias</button>
+      <button class="nav-item" data-page="financeira"><span>＄</span> Movimentação financeira</button>
+      <button class="nav-item" data-page="leilao"><span>⚖</span> Empresas em leilão</button>
+      <button class="nav-item" data-page="fiscalizacoes"><span>⌕</span> Fiscalizações</button>
+      <button class="nav-item" data-page="composicao"><span>♙</span> Composição da SEFAZ</button>
+      <button class="nav-item" data-page="transparencia"><span>▥</span> Transparência</button>
+      <button class="nav-item" data-page="contratos"><span>▤</span> Contratos administrativos</button>
+      <button class="nav-item" data-page="consultoria"><span>▣</span> Consultoria da SEFAZ <em>Fechado</em></button>
+      <button class="nav-item" data-page="delegacia"><span>⌂</span> Delegacia Tributária</button>
+      <span class="nav-caption admin-only">ADMINISTRAÇÃO</span>
+      <button class="nav-item admin-only" data-page="usuarios"><span>♧</span> Usuários e cargos</button>
+      <button class="nav-item admin-only" data-page="config"><span>⚙</span> Configurações</button>
+    </nav>
+    <button id="logout" class="logout">↪ Sair do portal</button>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="mobileMenu" class="mobile-menu">☰</button><div><span class="crumb">PORTAL INSTITUCIONAL</span><b id="pageTitle">Visão geral</b></div><div class="top-right"><span class="status-dot"></span><span id="topUser">Administrador</span><div class="mini-avatar" id="miniAvatar">AD</div></div></header>
+    <div class="content" id="pageContent"></div>
+    <footer>SEFAZ-SP · Estado de São Paulo · Nacional Player <span>Ambiente demonstrativo não oficial</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
